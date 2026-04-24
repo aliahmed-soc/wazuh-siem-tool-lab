@@ -1,0 +1,47 @@
+<!--
+  Sanitized example local rules for documentation only.
+  Tune thresholds, groups, and parent rules for your environment before use.
+-->
+<group name="healpath,authentication,custom_rules,">
+
+  <rule id="100200" level="6">
+    <if_group>windows,authentication_failed,</if_group>
+    <description>Windows failed login detected on monitored endpoint</description>
+    <group>authentication_failed,windows,</group>
+  </rule>
+
+  <rule id="100201" level="10" frequency="5" timeframe="180">
+    <if_matched_sid>100200</if_matched_sid>
+    <same_field>agent.name</same_field>
+    <description>Possible Windows brute force activity: repeated failed logins on same endpoint</description>
+    <group>authentication_failures,bruteforce,windows,</group>
+  </rule>
+
+  <rule id="100202" level="6">
+    <if_group>sshd,authentication_failed,</if_group>
+    <description>Linux failed login detected on monitored endpoint</description>
+    <group>authentication_failed,linux,</group>
+  </rule>
+
+  <rule id="100203" level="10" frequency="5" timeframe="180">
+    <if_matched_sid>100202</if_matched_sid>
+    <same_field>srcip</same_field>
+    <description>Possible Linux brute force activity: repeated SSH authentication failures</description>
+    <group>authentication_failures,bruteforce,linux,</group>
+  </rule>
+
+  <rule id="100204" level="9">
+    <if_group>windows,</if_group>
+    <field name="win.system.eventID">4740</field>
+    <description>Windows account lockout detected (Event ID 4740)</description>
+    <group>windows,event_4740,account_lockout,</group>
+  </rule>
+
+  <rule id="100205" level="8" frequency="3" timeframe="300">
+    <if_matched_sid>100204</if_matched_sid>
+    <same_field>win.eventdata.targetUserName</same_field>
+    <description>Repeated account lockout activity detected for the same user</description>
+    <group>windows,event_4740,account_lockout,correlation,</group>
+  </rule>
+
+</group>

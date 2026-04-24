@@ -1,0 +1,25 @@
+# Secrets and environment files
+.env
+.env.*
+*.secret
+*.secrets
+*password*
+*secret*
+
+# Certificates and keys
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+
+# Wazuh certificate directories
+single-node/config/wazuh_indexer_ssl_certs/
+
+# Temporary exports and review artifacts
+exports/
+redacted/
+*.log
+*.tmp
+*.bak
